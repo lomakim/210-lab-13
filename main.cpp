@@ -3,7 +3,7 @@
    playing video games per day for the last 30 days */
 #include <iostream>
 #include <fstream>
-#include <array>
+#include <vector>
 #include <algorithm>
 #include <numeric>
 using namespace std;
@@ -16,7 +16,8 @@ int main() {
     int count;              // Used to count in range loop
     
 
-    array <double, SIZE> hrsGaming;
+    vector <double> hrsGaming (SIZE);
+    cout << hrsGaming.size();
 
     ifstream fin;
     fin.open("file.txt");
@@ -33,7 +34,7 @@ int main() {
     }
 
     // Declare iterator to find elements
-    array<double, SIZE>::iterator loc;
+    vector <double>::iterator loc;
     
     // Find total hours played
     cout << "\nYou played a total of "
@@ -54,16 +55,16 @@ int main() {
          << loc - hrsGaming.begin() << " with " << target
          << " hours played." << endl;
 
-    // Create duplicate array for sorting and copy in values
-    array <double, SIZE> sortArr;
+    // Create duplicate vector for sorting and copy in values
+    vector <double> sortVec (SIZE);
     for(int i = 0; i < SIZE; i++) {
-        sortArr[i] = hrsGaming[i];
+        sortVec[i] = hrsGaming[i];
     }
 
-    // Sort the sorting arr from low to high then print
-    sort(sortArr.begin(), sortArr.end());
+    // Sort the sorting vector from low to high then print
+    sort(sortVec.begin(), sortVec.end());
     cout << "\nHours sorted from low to high:" << endl;
-    for(double val : sortArr) {
+    for(double val : sortVec) {
         count = 0;
         cout << val << "\t";
         if((count + 1) % 3 == 0)
@@ -73,9 +74,9 @@ int main() {
     cout << endl << endl;
 
     // Reverse sort from high to low then print
-    sort(sortArr.rbegin(), sortArr.rend());
+    sort(sortVec.rbegin(), sortVec.rend());
     cout << "Hours sorted from high to low:" << endl;
-    for(double val : sortArr) {
+    for(double val : sortVec) {
         count = 0;
         cout << val << "\t";
         if((count + 1) % 3 == 0)
